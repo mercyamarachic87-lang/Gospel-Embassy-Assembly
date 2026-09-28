@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Us | Gospel Embassy</title>
+<meta name="description" content="Learn about Gospel Embassy's history, mission, and vision." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="about">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">About Us</div>
+      <h1>Our Story, Mission &amp; Vision</h1>
+      <p>Rooted in the Gospel, sent to the nations.</p>
+    </div>
+  </section>
+
+  <!-- ============================== HISTORY ============================== -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Our History</div>
+        <h2>How Gospel Embassy Began</h2>
+        <!-- Fallback text below shows until Church Info > History is filled in via the admin dashboard -->
+        <p class="placeholder" data-church-field="history">
+          [Write 2–4 paragraphs here covering: when and how the church was founded,
+          key milestones, and where the church is today. This can be pulled directly
+          from the "Brief history" section of the Church Information document.]
+        </p>
+      </div>
+      <div>
+        <!-- EDIT HERE: replace with a real church/founding photo -->
+        <div class="img-placeholder">[Founding / historical church photo goes here]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== MISSION / VISION ============================== -->
+  <section class="section section--ivory-dim">
+    <div class="container grid grid--2">
+      <div class="card">
+        <div class="card__body">
+          <div class="card__tag">Mission</div>
+          <h3>Why We Exist</h3>
+          <p class="placeholder" data-church-field="mission">
+            [Insert your church's mission statement here.]
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+          <div class="card__tag">Vision</div>
+          <h3>Where We're Going</h3>
+          <p class="placeholder" data-church-field="vision">
+            [Insert your church's vision statement here.]
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SCRIPTURE FOUNDATION ============================== -->
+  <section class="section text-center">
+    <div class="container">
+      <div class="eyebrow" style="justify-content:center">Our Foundation</div>
+      <h2 class="mb-lg">Built on the Word</h2>
+      <p class="scripture--dark scripture" style="font-size:17px;">
+        "The Spirit of the Lord is upon me… He has sent me to preach the gospel." — Luke 4:18
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================== DOCUMENTS / RESOURCES ============================== -->
+  <section class="section section--ivory-dim">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow" style="justify-content:center">Resources</div>
+        <h2>Church Documents</h2>
+        <p>Bulletins, statements of faith, forms, and other downloads. Loaded live from Firestore.</p>
+      </div>
+      <!-- Loaded live from Firestore "documents" collection — see assets/js/app.js -->
+      <div id="documents-list" class="grid grid--3">
+        <div class="state-msg">Loading documents…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CONTACT STRIP ============================== -->
+  <section class="section section--navy section--tight text-center">
+    <div class="container">
+      <h2>Want to know more?</h2>
+      <p style="color:rgba(251,244,220,0.85);margin-bottom:24px;">We'd love to meet you in person.</p>
+      <a href="new-here.html" class="btn btn--gold">Plan Your Visit</a>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

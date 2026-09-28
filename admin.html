@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard | Gospel Embassy</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="admin">
+
+  <!-- ============================== TOP BAR ============================== -->
+  <header class="admin-topbar">
+    <div class="admin-topbar__brand">
+      <img src="assets/images/logo.jpg" alt="Gospel Embassy" />
+      <span>Gospel Embassy <em>Admin</em></span>
+    </div>
+    <div class="admin-topbar__user">
+      <a href="index.html" target="_blank" rel="noopener" class="btn btn--outline-navy btn--sm">View Site ↗</a>
+      <span id="admin-user-email">—</span>
+      <span id="admin-user-role" class="admin-badge">—</span>
+      <button id="admin-logout-btn" class="btn btn--outline-navy btn--sm">Log Out</button>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <!-- ============================== SIDEBAR ============================== -->
+    <nav class="admin-sidebar" id="admin-sidebar">
+      <!-- Nav buttons are rendered by admin.js based on the logged-in role -->
+    </nav>
+
+    <!-- ============================== CONTENT ============================== -->
+    <main class="admin-content" id="admin-content">
+      <div class="state-msg">Loading dashboard…</div>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <!-- Storage SDK — only needed here (uploading sermon video files), not on the public site -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

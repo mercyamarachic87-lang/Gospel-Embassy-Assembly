@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Services | Gospel Embassy</title>
+<meta name="description" content="Service times and regular programs at Gospel Embassy." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="services">
+
+  <div data-include="header"></div>
+
+  <!-- ============================== HERO — two-column, matches the homepage hero ============================== -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <div class="eyebrow">Services &amp; Programs</div>
+        <h1>When We Gather</h1>
+        <p class="hero__lead">Every service, every week — come as you are.</p>
+        <div class="hero__actions">
+          <a href="new-here.html" class="btn btn--gold">Plan Your Visit</a>
+          <a href="#weekly-schedule" class="btn btn--outline-light">See Full Schedule</a>
+        </div>
+      </div>
+
+      <!-- Same live "Join Us This Week" panel as the homepage — see
+           assets/js/app.js loadServices(), which updates every
+           [data-widget="hero-times"] element on the page at once. -->
+      <div class="hero__panel">
+        <div class="hero__panel-label">Join Us This Week</div>
+        <div class="hero__panel-list" data-widget="hero-times">
+          <div class="hero__panel-item">
+            <span class="hero__panel-time">1:00 AM (UTC+1)</span>
+            <span class="hero__panel-name">Daily Prayer Shift Meeting</span>
+          </div>
+          <div class="hero__panel-item">
+            <span class="hero__panel-time">1:00 AM (UTC+1)</span>
+            <span class="hero__panel-name">HourStronger Live (Saturdays)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="weekly-schedule">
+    <div class="container">
+      <div class="section__head">
+        <h2>Weekly Schedule</h2>
+        <p>Confirmed programmes below. More can be added anytime from the admin dashboard's Services tab.</p>
+      </div>
+      <table class="schedule-table">
+        <thead>
+          <tr><th>Programme</th><th>Day</th><th>Time</th><th>Join</th></tr>
+        </thead>
+        <!--
+          Confirmed programmes (from GEA) shown as a static starting point.
+          Once services are added via the admin dashboard's Services tab,
+          Firestore data takes over automatically and replaces these rows —
+          re-add these two there as well so they aren't dropped once other
+          services (Sunday Worship, Bible Study, etc.) are confirmed.
+
+          HourStronger's link goes to YouTube (best-effort — confirm/update
+          the exact channel URL via Church Info > Live Stream URL in the
+          dashboard, same field used on the homepage's Watch Live section).
+          Prayer Shift Meeting's join link is a placeholder — GEA confirmed
+          it's held online but hasn't given us the exact meeting link yet,
+          so update it via the Services tab once you have it rather than
+          leaving people with a dead link.
+        -->
+        <tbody id="services-table-body">
+          <tr><td>Daily Prayer Shift Meeting<br><span class="schedule-table__note">A moment of Praise and Thanksgiving, personal petition prayer and prophetic claims and declarations.</span></td><td>Daily</td><td>1:00 AM (UTC+1)</td><td><span class="placeholder">[Add meeting link]</span></td></tr>
+          <tr><td>HourStronger Live Streaming</td><td>Saturday</td><td>1:00 AM (UTC+1)</td><td><a href="https://www.youtube.com/@HourStronger" class="btn btn--outline-navy btn--sm">Watch</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--dim">
+    <div class="container">
+      <div class="section__head">
+        <h2>Special Programmes</h2>
+        <p>Annual and one-off programmes — added and edited from the admin dashboard.</p>
+      </div>
+      <!-- Loaded live from Firestore "specialProgrammes" collection — see assets/js/app.js -->
+      <div id="special-programmes-grid" class="grid grid--3">
+        <div class="state-msg">Loading special programmes…</div>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

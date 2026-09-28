@@ -1,0 +1,89 @@
+<!-- ==========================================================================
+     FOOTER — loaded on every page by app.js
+     EDIT HERE: address, phone, email, social links, service times.
+     ========================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/images/logo.jpg" alt="Gospel Embassy logo" />
+          <div>
+            <strong>Gospel Embassy</strong>
+            <!-- EDIT HERE (fallback text only — real value comes from the
+                 admin dashboard's Church Info tab once filled in) -->
+            <div class="placeholder" data-church-field="slogan" style="display:inline-block;margin-top:4px;">[Church slogan / motto]</div>
+          </div>
+        </div>
+        <p>
+          <span class="placeholder" data-church-field="mission">[Short church description / mission summary goes here]</span>
+        </p>
+        <div class="footer-social">
+          <!-- EDIT HERE: fallback # links — real links come from Church Info once filled in -->
+          <a href="#" data-church-href="facebook" aria-label="Facebook">FB</a>
+          <a href="#" data-church-href="instagram" aria-label="Instagram">IG</a>
+          <a href="#" data-church-href="youtube" aria-label="YouTube">YT</a>
+          <a href="#" data-church-href="whatsapp" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="leadership.html">Our Leadership</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="membership.html">Membership</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="give.html">Give</a></li>
+          <li><a href="prayer-request.html">Prayer Request</a></li>
+          <li><a href="new-here.html">New Here</a></li>
+          <li><a href="contact.html">Volunteer</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><span class="placeholder" data-church-field="address">[Church address]</span></li>
+          <li><span class="placeholder" data-church-field="phone">[Phone number]</span></li>
+          <li><span class="placeholder" data-church-field="email">[Email address]</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> Gospel Embassy. All rights reserved.</span>
+      <span>"<span class="placeholder">Luke 4:18</span>" &nbsp;·&nbsp; <a href="admin-login.html" class="footer-bottom__staff-link">Staff Login</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     WHATSAPP CLICK-TO-CHAT BUTTON — floats on every page.
+     EDIT HERE: replace 234XXXXXXXXXX with the real WhatsApp number in
+     international format, no + or leading 0 (e.g. Nigeria: 234 then the
+     number without the first 0). Delete this whole block if not wanted.
+     ========================================================================== -->
+<a
+  href="https://wa.me/234XXXXXXXXXX?text=Hello%20Gospel%20Embassy"
+  data-church-href="whatsapp"
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat with us on WhatsApp"
+>
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+    <path d="M16.03 3C9.4 3 4 8.36 4 15c0 2.36.66 4.55 1.8 6.43L4 29l7.77-1.76A11.9 11.9 0 0 0 16.03 27C22.66 27 28 21.64 28 15S22.66 3 16.03 3zm0 21.7c-2.02 0-3.9-.58-5.5-1.58l-.4-.24-4.6 1.04 1-4.48-.26-.42A9.63 9.63 0 0 1 6.3 15c0-5.35 4.4-9.7 9.73-9.7 5.34 0 9.7 4.35 9.7 9.7 0 5.35-4.36 9.7-9.7 9.7zm5.32-7.28c-.29-.14-1.7-.84-1.96-.94-.26-.1-.46-.14-.65.14-.2.29-.75.94-.92 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.5.15-.17.2-.29.29-.48.1-.2.05-.37-.02-.51-.07-.14-.65-1.58-.9-2.16-.24-.57-.48-.5-.65-.5-.17-.01-.37-.01-.56-.01-.2 0-.51.07-.78.36-.26.29-1.02 1-1.02 2.44s1.05 2.83 1.2 3.03c.14.19 2.06 3.15 5 4.42.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.12.56-.09 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33z"/>
+  </svg>
+</a>
+<!-- NOTE: this partial is pure markup on purpose — script tags placed here via
+     fetch()+outerHTML would NOT execute (browsers block scripts injected via
+     innerHTML/outerHTML). All <script> tags live directly in each page's HTML
+     instead — see the bottom of index.html etc. for the standard script block. -->

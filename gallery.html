@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery | Gospel Embassy</title>
+<meta name="description" content="Photos from Gospel Embassy services and events." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="gallery">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">Gallery</div>
+      <h1>Moments of Worship</h1>
+      <p>A look back at services, outreach, and fellowship.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Loaded live from Firestore "galleryImages" collection — see assets/js/app.js (section 6) -->
+      <div id="gallery-grid" class="grid grid--4">
+        <div class="state-msg">Loading photos…</div>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

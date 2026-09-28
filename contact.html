@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us | Gospel Embassy</title>
+<meta name="description" content="Get in touch with Gospel Embassy." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="contact">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">Contact Us</div>
+      <h1>We'd Love to Hear From You</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Get in Touch</div>
+        <h2>Contact Information</h2>
+        <div class="info-box mt-lg" style="margin-bottom:20px;">
+          <p><strong>Address:</strong> <span class="placeholder">Plot 201, Choice City Layout, Eziama Nike, Enugu East LGA.</span></p>
+        </div>
+        <div class="info-box" style="margin-bottom:20px;">
+          <p><strong>Phone:</strong> <span class="placeholder">+2348032254733, +2349092487878, +2348025060005</span></p>
+        </div>
+        <div class="info-box" style="margin-bottom:28px;">
+          <p><strong>Email:</strong> <span class="placeholder">GospelembassyAssembly@gmail.com</span></p>
+        </div>
+        <div class="map-embed">
+          <!-- EDIT HERE: replace src with your church's real Google Maps embed link -->
+          <iframe
+            src="https://www.google.com/maps?q=Enugu,Nigeria&output=embed"
+            loading="lazy"
+            title="Church location map">
+          </iframe>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card" style="margin:0;">
+          <form data-firestore-form="contactMessages">
+            <div class="field">
+              <label for="ct-name">Full Name</label>
+              <input id="ct-name" name="name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="ct-email">Email Address</label>
+              <input id="ct-email" name="email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="ct-message">Message</label>
+              <textarea id="ct-message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--gold btn--block">Send Message</button>
+            <div class="form-status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== VOLUNTEER ============================== -->
+  <section class="section section--ivory-dim">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow" style="justify-content:center">Serve With Us</div>
+        <h2>Volunteer Registration</h2>
+      </div>
+      <div class="form-card">
+        <form data-firestore-form="volunteerApplications">
+          <div class="field">
+            <label for="vol-name">Full Name</label>
+            <input id="vol-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="vol-email">Email Address</label>
+            <input id="vol-email" name="email" type="email" />
+          </div>
+          <div class="field">
+            <label for="vol-phone">Phone Number</label>
+            <input id="vol-phone" name="phone" type="tel" required />
+          </div>
+          <div class="field">
+            <label for="vol-area">Area of Interest</label>
+            <!-- EDIT HERE: adjust these options to match your church's actual departments -->
+            <select id="vol-area" name="interestArea" required>
+              <option value="">Select an area</option>
+              <option>Choir / Music</option>
+              <option>Ushering</option>
+              <option>Media / Technical</option>
+              <option>Children's Ministry</option>
+              <option>Outreach / Evangelism</option>
+              <option>Hospitality</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vol-availability">Availability</label>
+            <input id="vol-availability" name="availability" type="text" placeholder="e.g. Sundays, weekday evenings" />
+          </div>
+          <button type="submit" class="btn btn--gold btn--block">Register to Volunteer</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== COUNSELING REQUEST (PRIVATE) ============================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow" style="justify-content:center">Confidential</div>
+        <h2>Request Counseling</h2>
+        <p>Submissions here are only visible to church leadership.</p>
+      </div>
+      <div class="form-card">
+        <form data-firestore-form="counselingRequests">
+          <div class="field">
+            <label for="cn-name">Full Name</label>
+            <input id="cn-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="cn-contact">Best Way to Reach You (phone or email)</label>
+            <input id="cn-contact" name="contact" type="text" required />
+          </div>
+          <div class="field">
+            <label for="cn-topic">Topic</label>
+            <input id="cn-topic" name="topic" type="text" placeholder="e.g. Marriage, Grief, Spiritual Growth" />
+          </div>
+          <div class="field">
+            <label for="cn-message">Message</label>
+            <textarea id="cn-message" name="message" required></textarea>
+          </div>
+          <p class="form-note">This request is kept private and shared only with church leadership.</p>
+          <button type="submit" class="btn btn--gold btn--block">Send Request</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

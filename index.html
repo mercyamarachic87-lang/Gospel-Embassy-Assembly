@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- EDIT HERE: page title and description shown in search results / browser tab -->
+<title>Gospel Embassy | Home</title>
+<meta name="description" content="Gospel Embassy — [church slogan/description here]." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="home">
+
+  <div data-include="header"></div>
+
+  <!-- ============================== HERO — two-column, balanced on every screen size ============================== -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <div class="eyebrow">Welcome to Gospel Embassy</div>
+        <!-- EDIT HERE: main hero headline -->
+        <h1>Good news preached. <span>Lives transformed.</span></h1>
+        <!-- EDIT HERE: hero supporting line — church slogan / welcome message.
+             Fallback text below shows until Church Info > Hero Welcome Message
+             is filled in. Kept short on purpose so it reads as one clean line
+             rather than a large wrapped block. -->
+        <p class="hero__lead placeholder" data-church-field="heroWelcomeMessage">[Add a short welcome line here]</p>
+        <div class="hero__actions">
+          <a href="new-here.html" class="btn btn--gold">Plan Your Visit</a>
+          <a href="sermons.html" class="btn btn--outline-light">Watch Latest Sermon</a>
+        </div>
+      </div>
+
+      <!-- Confirmed programmes below (from GEA) show as real content, not
+           placeholders — no yellow highlight needed. This list is a static
+           fallback: once services are added via the admin dashboard's
+           Services tab, Firestore data takes over automatically. If you add
+           services in the dashboard, re-add these two there as well so they
+           don't disappear once other services (Sunday Worship, Bible Study,
+           etc.) are confirmed and added. -->
+      <div class="hero__panel">
+        <div class="hero__panel-label">Join Us This Week</div>
+        <div class="hero__panel-list" data-widget="hero-times">
+          <div class="hero__panel-item">
+            <span class="hero__panel-time">1:00 AM (UTC+1)</span>
+            <span class="hero__panel-name">Daily Prayer Shift Meeting</span>
+          </div>
+          <div class="hero__panel-item">
+            <span class="hero__panel-time">1:00 AM (UTC+1)</span>
+            <span class="hero__panel-name">HourStronger Live (Saturdays)</span>
+          </div>
+        </div>
+        <a href="services.html" class="hero__panel-link">View Full Schedule →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ABOUT STRIP ============================== -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <!-- EDIT HERE: replace with a real church photo (congregation, building, service) -->
+        <div class="img-placeholder">[Church photo goes here — congregation, building, or a service in progress]</div>
+      </div>
+      <div>
+        <div class="eyebrow">Who We Are</div>
+        <h2>A house of worship, a family of faith</h2>
+        <p class="placeholder mb-lg" data-church-field="mission" style="display:inline-block;">
+          [Two to three sentences summarizing the church's story / mission —
+          pulled from your About page content.]
+        </p>
+        <div><a href="about.html" class="btn btn--outline-navy">Read Our Story</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SERVICE TIMES ============================== -->
+  <section class="section section--navy section--tight">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div class="eyebrow" style="justify-content:center">Join Us</div>
+        <h2>Service Times</h2>
+      </div>
+      <!-- Confirmed programmes (from GEA) — same note as above: re-add these
+           in the admin dashboard's Services tab once you start adding others
+           (Sunday Worship, Bible Study, etc.) so they don't get dropped. -->
+      <div class="stat-row" id="home-service-times">
+        <div><strong>Daily · 1:00 AM (UTC+1)</strong><span>Prayer Shift Meeting</span></div>
+        <div><strong>Saturday · 1:00 AM (UTC+1)</strong><span>HourStronger Live Streaming</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LATEST SERMON ============================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div class="eyebrow" style="justify-content:center">Fresh Word</div>
+        <h2>Latest Sermon</h2>
+        <p>Loaded live from Firestore — see assets/js/app.js (section 4)</p>
+      </div>
+      <div id="home-latest-sermon" class="grid grid--3">
+        <div class="state-msg">Loading latest sermon…</div>
+      </div>
+      <div class="text-center mt-lg">
+        <a href="sermons.html" class="btn btn--outline-navy">View All Sermons</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== UPCOMING EVENT ============================== -->
+  <section class="section section--dim">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div class="eyebrow" style="justify-content:center">Mark Your Calendar</div>
+        <h2>Upcoming Events</h2>
+      </div>
+      <div id="home-upcoming-events" class="grid grid--3">
+        <div class="state-msg">Loading upcoming events…</div>
+      </div>
+      <div class="text-center mt-lg">
+        <a href="events.html" class="btn btn--outline-navy">View All Events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LIVE STREAM ============================== -->
+  <section class="section text-center">
+    <div class="container">
+      <div class="eyebrow" style="justify-content:center">Can't Make It In Person?</div>
+      <h2 class="mb-lg">Watch Live</h2>
+      <!--
+        Confirmed programme (from GEA): HourStronger Live Streaming,
+        Saturdays Early Morning, 1:00 AM (UTC+1), on YouTube as HourStronger.
+        The href below is a best-effort YouTube link based on that name —
+        confirm the exact channel URL and update it here, or override it
+        anytime from the admin dashboard's Church Info > Live Stream /
+        YouTube Channel Link field, without touching this file again.
+      -->
+      <div class="card" style="max-width:640px;margin:0 auto;">
+        <div class="card__media" style="display:flex;align-items:center;justify-content:center;background:var(--navy);">
+          <span style="color:var(--gold-light);font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:0.04em;text-transform:uppercase;">▶ Live Stream</span>
+        </div>
+        <div class="card__body text-center">
+          <p data-church-field="liveStreamNote" style="display:inline-block;">HourStronger Live Streaming — Saturdays Early Morning, 1:00 AM (UTC+1)</p>
+          <div><a href="https://www.youtube.com/@HourStronger" data-church-href="liveStreamUrl" class="btn btn--gold" style="margin-top:16px;">Watch on YouTube</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GIVE CTA ============================== -->
+  <section class="section section--navy">
+    <div class="container text-center">
+      <div class="eyebrow" style="justify-content:center">Sow a Seed</div>
+      <h2>Partner With the Vision</h2>
+      <p class="placeholder" data-church-field="giveCtaMessage" style="display:inline-block;max-width:56ch;margin:16px 0 28px;">
+        [Short paragraph inviting people to give — tie to the church's mission.]
+      </p>
+      <div><a href="give.html" class="btn btn--flame">Give Now</a></div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <!-- ===== Standard script block: same on every page, order matters ===== -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

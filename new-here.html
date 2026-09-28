@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Here | Gospel Embassy</title>
+<meta name="description" content="Planning your first visit to Gospel Embassy? Start here." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="new-here">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">New Here?</div>
+      <h1>You're Welcome Here</h1>
+      <p>Everything you need to know before your first visit.</p>
+    </div>
+  </section>
+
+  <!-- ============================== WHAT TO EXPECT ============================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow" style="justify-content:center">First Time?</div>
+        <h2>What to Expect</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card">
+          <div class="card__body">
+            <div class="card__tag">Arrival</div>
+            <h3>Where to Go</h3>
+            <!-- EDIT HERE -->
+            <p class="placeholder">[What visitors should expect on arrival — parking, greeters, check-in, etc.]</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <div class="card__tag">Service</div>
+            <h3>What Happens</h3>
+            <!-- EDIT HERE -->
+            <p class="placeholder">[A short walk-through of a typical service — worship, message, altar call, etc.]</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <div class="card__tag">Dress Code</div>
+            <h3>Come As You Are</h3>
+            <!-- EDIT HERE -->
+            <p class="placeholder">We encourage everyone attending Gospel Embassy Assembly to dress in a modest and decent manner that reflects respect for God, yourself, and others.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== VISITOR FORM ============================== -->
+  <section class="section section--ivory-dim">
+    <div class="container">
+      <div class="section__head">
+        <h2>Let Us Know You're Coming</h2>
+        <p>Optional, but it helps us welcome you properly.</p>
+      </div>
+      <div class="form-card">
+        <form data-firestore-form="visitorRegistrations">
+          <div class="field">
+            <label for="vi-name">Full Name</label>
+            <input id="vi-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="vi-email">Email Address</label>
+            <input id="vi-email" name="email" type="email" />
+          </div>
+          <div class="field">
+            <label for="vi-phone">Phone Number</label>
+            <input id="vi-phone" name="phone" type="tel" required />
+          </div>
+          <div class="field">
+            <label for="vi-howheard">How Did You Hear About Us?</label>
+            <input id="vi-howheard" name="howHeard" type="text" placeholder="e.g. a friend, social media, walked in" />
+          </div>
+          <button type="submit" class="btn btn--gold btn--block">Send</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

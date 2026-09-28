@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Events | Gospel Embassy</title>
+<meta name="description" content="Upcoming events and programs at Gospel Embassy." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="events">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">Events</div>
+      <h1>What's Happening</h1>
+      <p>Don't miss what God is doing among us.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Loaded live from Firestore "events" collection — see assets/js/app.js (section 5) -->
+      <div id="events-grid" class="grid grid--3">
+        <div class="state-msg">Loading events…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== EVENT REGISTRATION MODAL-STYLE FORM ============================== -->
+  <section class="section section--ivory-dim">
+    <div class="container">
+      <div class="section__head">
+        <h2>Register for an Event</h2>
+        <p>Tap "Register" on any event above, or fill this in directly.</p>
+      </div>
+      <div class="form-card">
+        <form data-firestore-form="eventRegistrations">
+          <div class="field">
+            <label for="er-event">Event Name</label>
+            <input id="er-event" name="eventName" type="text" required />
+          </div>
+          <div class="field">
+            <label for="er-name">Full Name</label>
+            <input id="er-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="er-phone">Phone Number</label>
+            <input id="er-phone" name="phone" type="tel" required />
+          </div>
+          <div class="field">
+            <label for="er-email">Email Address</label>
+            <input id="er-email" name="email" type="email" />
+          </div>
+          <button type="submit" class="btn btn--gold btn--block">Register</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

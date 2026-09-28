@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prayer Request | Gospel Embassy</title>
+<meta name="description" content="Submit a prayer request to Gospel Embassy." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="prayer-request">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">Prayer Request</div>
+      <h1>We'd Be Honored to Pray With You</h1>
+      <p>"Is any among you afflicted? Let him pray." — James 5:13</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="form-card">
+        <form data-firestore-form="prayerRequests">
+          <div class="field">
+            <label for="pr-name">Full Name</label>
+            <input id="pr-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="pr-email">Email Address</label>
+            <input id="pr-email" name="email" type="email" />
+          </div>
+          <div class="field">
+            <label for="pr-phone">Phone Number</label>
+            <input id="pr-phone" name="phone" type="tel" />
+          </div>
+          <div class="field">
+            <label for="pr-request">Your Prayer Request</label>
+            <textarea id="pr-request" name="request" required></textarea>
+          </div>
+          <div class="field field-check">
+            <input id="pr-private" name="isPrivate" type="checkbox" value="true" />
+            <label for="pr-private" style="margin:0;font-weight:500;">Keep this request private (only visible to church leadership)</label>
+          </div>
+          <button type="submit" class="btn btn--gold btn--block">Submit Prayer Request</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

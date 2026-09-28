@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login | Gospel Embassy</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="admin-login" style="background:var(--navy-dark);">
+
+  <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;">
+    <div class="form-card" style="width:100%; max-width:420px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:28px;">
+        <img src="assets/images/logo.jpg" alt="Gospel Embassy" style="width:40px;height:40px;object-fit:contain;" />
+        <div>
+          <strong style="font-family:var(--font-display); font-size:16px; text-transform:uppercase; color:var(--navy);">Gospel Embassy</strong>
+          <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);">Admin Login</div>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn--navy btn--block" id="login-btn">Log In</button>
+        <div id="login-status" class="form-status"></div>
+      </form>
+
+      <p class="form-note mt-lg" style="margin-top:24px;">
+        Admin and Content Editor accounts are created in the Firebase Console
+        — see the README for setup steps. Don't have an account? Contact
+        whoever manages the website's Firebase project.
+      </p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // If already logged in, skip straight to the dashboard
+    auth && auth.onAuthStateChanged((user) => {
+      if (user) window.location.href = "admin.html";
+    });
+
+    const form = document.getElementById("login-form");
+    const statusEl = document.getElementById("login-status");
+    const btn = document.getElementById("login-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      btn.disabled = true;
+      btn.textContent = "Logging in…";
+      statusEl.className = "form-status";
+
+      try {
+        if (!auth) throw new Error("Firebase isn't configured yet — check assets/js/app.js.");
+        await auth.signInWithEmailAndPassword(email, password);
+        window.location.href = "admin.html";
+      } catch (err) {
+        console.error("Login error:", err);
+        statusEl.textContent = "Login failed — check your email and password and try again.";
+        statusEl.className = "form-status is-error";
+        btn.disabled = false;
+        btn.textContent = "Log In";
+      }
+    });
+  </script>
+</body>
+</html>

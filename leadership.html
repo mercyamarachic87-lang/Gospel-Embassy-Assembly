@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Leadership | Gospel Embassy</title>
+<meta name="description" content="Meet the pastors and leaders of Gospel Embassy." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="leadership">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">Our Leadership</div>
+      <h1>Shepherds of the House</h1>
+      <p>Meet the pastors and leaders serving Gospel Embassy.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Loaded live from Firestore "leaders" collection — see assets/js/app.js (section 8) -->
+      <div id="leaders-grid" class="grid grid--3">
+        <div class="state-msg">Loading leadership profiles…</div>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

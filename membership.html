@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Membership | Gospel Embassy</title>
+<meta name="description" content="Become a member of Gospel Embassy." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="membership">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">Membership</div>
+      <h1>Belong to the Family</h1>
+      <p>Take the next step and become a member of Gospel Embassy.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Why Membership</div>
+        <h2>Growing Together</h2>
+        <!-- EDIT HERE: describe what membership means and involves at your church -->
+        <p class="placeholder">
+          [Explain what church membership means here — expectations, benefits,
+          and next steps such as a membership class or interview.]
+        </p>
+      </div>
+      <div>
+        <div class="img-placeholder">[Photo of a membership class or congregation goes here]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory-dim">
+    <div class="container">
+      <div class="section__head">
+        <h2>Membership Application</h2>
+      </div>
+      <div class="form-card">
+        <form data-firestore-form="membershipApplications">
+          <div class="field">
+            <label for="mem-name">Full Name</label>
+            <input id="mem-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="mem-email">Email Address</label>
+            <input id="mem-email" name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="mem-phone">Phone Number</label>
+            <input id="mem-phone" name="phone" type="tel" required />
+          </div>
+          <div class="field">
+            <label for="mem-address">Home Address</label>
+            <input id="mem-address" name="address" type="text" />
+          </div>
+          <div class="field">
+            <label for="mem-notes">Anything else you'd like us to know?</label>
+            <textarea id="mem-notes" name="notes"></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold btn--block">Submit Application</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

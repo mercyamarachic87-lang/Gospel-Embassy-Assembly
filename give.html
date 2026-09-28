@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Give | Gospel Embassy</title>
+<meta name="description" content="Support the work of Gospel Embassy through your giving." />
+<link rel="icon" href="assets/images/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="give">
+
+  <div data-include="header"></div>
+
+  <section class="page-hero">
+    <div class="inner">
+      <div class="eyebrow">Give</div>
+      <h1>Sow Into the Vision</h1>
+      <p>"My cities through prosperity shall yet be spread abroad; and the LORD shall yet comfort Zion, and shall yet choose Jerusalem." — Zechariah 1:17</p>
+    </div>
+  </section>
+
+  <!-- ============================== CHOOSE WHERE TO GIVE ============================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow">Ways to Give</div>
+        <h2>Choose Where to Give</h2>
+        <p>Tap a category to see its account details and payment options.</p>
+      </div>
+
+      <!--
+        4 giving categories. Tithe/Offering, Welfare Outreach, and Building
+        Fund all pay into the SAME church accounts below (the note under
+        each just tells the giver what they're giving toward — the money
+        goes to the one general account either way). "Give to the Prophet"
+        is a genuinely separate, personal account — see the panel further
+        down and the note above the Prophet's payment options about why
+        card payment isn't offered there the same way.
+      -->
+      <div class="giving-categories">
+        <button type="button" class="giving-category is-active" data-giving-target="general" data-giving-note="titheOfferingNote">
+          <span class="giving-category__name">Tithe / Offering</span>
+          <span class="giving-category__note placeholder" data-giving-field="titheOfferingNote">[Short note on tithes and offerings.]</span>
+        </button>
+        <button type="button" class="giving-category" data-giving-target="general" data-giving-note="welfareNote">
+          <span class="giving-category__name">Welfare Outreach</span>
+          <span class="giving-category__note placeholder" data-giving-field="welfareNote">[Short note on welfare/outreach giving.]</span>
+        </button>
+        <button type="button" class="giving-category" data-giving-target="general" data-giving-note="buildingFundNote">
+          <span class="giving-category__name">Building Fund</span>
+          <span class="giving-category__note placeholder" data-giving-field="buildingFundNote">[Short note on the building project, if any.]</span>
+        </button>
+        <button type="button" class="giving-category" data-giving-target="prophet" data-giving-note="prophetNote">
+          <span class="giving-category__name">Give to the Prophet</span>
+          <span class="giving-category__note placeholder" data-giving-field="prophetNote">[Short note about giving to the Prophet, if any.]</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GENERAL PANEL: Tithe/Offering, Welfare, Building Fund ============================== -->
+  <section class="section section--dim" id="giving-panel-general">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow">You're Giving To</div>
+        <h2 id="giving-selected-label">Tithe / Offering</h2>
+        <p>All three categories above pay into the same church accounts below — the label just tells us what it's for.</p>
+      </div>
+
+      <!-- ---- Bank Transfer by currency ---- -->
+      <div class="eyebrow">Bank Transfer</div>
+      <h3 class="mb-lg">Account Details</h3>
+
+      <div class="currency-tabs" role="tablist" aria-label="Choose currency">
+        <button class="currency-tab is-active" data-currency-tab="usd">Dollar (USD)</button>
+        <button class="currency-tab" data-currency-tab="eur">Euro (EUR)</button>
+        <button class="currency-tab" data-currency-tab="gbp">Pounds (GBP)</button>
+        <button class="currency-tab" data-currency-tab="ngn">Naira (NGN)</button>
+        <button class="currency-tab" data-currency-tab="zar">Rand (ZAR)</button>
+      </div>
+
+      <!-- Each panel's content is loaded live from Firestore's "bankAccounts"
+           collection (docs: USD, EUR, GBP, NGN, ZAR) — see assets/js/app.js.
+           Edit these from the admin dashboard's "Bank Accounts" tab, not here. -->
+      <div class="currency-panel is-active" data-currency-panel="usd">
+        <div class="info-box" id="bank-account-usd">
+          <p class="state-msg" style="background:none;border:none;padding:0;">Loading account details…</p>
+        </div>
+      </div>
+      <div class="currency-panel" data-currency-panel="eur">
+        <div class="info-box" id="bank-account-eur">
+          <p class="state-msg" style="background:none;border:none;padding:0;">Loading account details…</p>
+        </div>
+      </div>
+      <div class="currency-panel" data-currency-panel="gbp">
+        <div class="info-box" id="bank-account-gbp">
+          <p class="state-msg" style="background:none;border:none;padding:0;">Loading account details…</p>
+        </div>
+      </div>
+      <div class="currency-panel" data-currency-panel="ngn">
+        <div class="info-box" id="bank-account-ngn">
+          <p class="state-msg" style="background:none;border:none;padding:0;">Loading account details…</p>
+        </div>
+      </div>
+      <div class="currency-panel" data-currency-panel="zar">
+        <div class="info-box" id="bank-account-zar">
+          <p class="state-msg" style="background:none;border:none;padding:0;">Loading account details…</p>
+        </div>
+      </div>
+
+      <!-- ---- Give Online (Card / PayPal / Opay) ---- -->
+      <div class="eyebrow mt-lg">Give Online</div>
+      <h3 class="mb-lg">Pay by Card or App</h3>
+
+      <div class="form-card">
+        <div class="field">
+          <label for="give-email">Your Email (for payment receipt)</label>
+          <input id="give-email" type="email" placeholder="you@example.com" />
+        </div>
+        <div style="display:flex; gap:14px;">
+          <div class="field" style="flex:2;">
+            <label for="give-amount">Amount</label>
+            <input id="give-amount" type="number" min="1" step="1" placeholder="e.g. 50" />
+          </div>
+          <div class="field" style="flex:1;">
+            <label for="give-currency">Currency</label>
+            <select id="give-currency">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="NGN">NGN</option>
+              <option value="ZAR">ZAR</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pay-buttons">
+          <!-- Card payment via Paystack Inline popup — see script + comments at bottom of page -->
+          <button type="button" id="pay-card-btn" class="pay-btn pay-btn--card">
+            Pay with Card
+            <span class="sub">Visa, Mastercard, Verve</span>
+          </button>
+          <!-- PayPal — opens a paypal.me link pre-filled with the amount/currency above -->
+          <button type="button" id="pay-paypal-btn" class="pay-btn pay-btn--paypal">
+            PayPal
+            <span class="sub">Redirects to PayPal</span>
+          </button>
+          <!-- Opay — EDIT HERE: replace with your real Opay payment link -->
+          <a
+            href="https://pay.opayweb.com/REPLACE_WITH_YOUR_OPAY_LINK"
+            target="_blank"
+            rel="noopener"
+            class="pay-btn pay-btn--opay"
+          >
+            Opay
+            <span class="sub">Nigerian bank apps</span>
+          </a>
+        </div>
+
+        <p class="form-note mt-lg">
+          Card payments are processed securely by Paystack — Gospel Embassy never sees or stores your card details.
+        </p>
+        <div id="give-status" class="form-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PROPHET PANEL: separate account ============================== -->
+  <section class="section section--dim" id="giving-panel-prophet" style="display:none;">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow">You're Giving To</div>
+        <h2>Give to the Prophet</h2>
+        <p class="placeholder" data-giving-field="prophetNote" style="display:inline-block;">[Short note about giving to the Prophet, if any.]</p>
+      </div>
+
+      <!--
+        This account is intentionally separate from the church's general
+        accounts above. Assumption flagged for confirmation: only one
+        account is shown here (not the 5-currency setup) since no other
+        currency details were given — ask if the Prophet needs more than
+        one currency and this can be expanded the same way as the church
+        accounts.
+
+        Card payment is NOT offered here on purpose: the "Pay with Card"
+        button above uses one shared Paystack account, and routing a
+        portion of card payments to a second, different destination
+        requires a Paystack subaccount / split-payment setup on the
+        backend — that's not something a static site can safely fake.
+        PayPal and Opay below can go straight to the Prophet's own
+        accounts instead, since those are just direct links.
+      -->
+      <div class="eyebrow">Bank Transfer</div>
+      <h3 class="mb-lg">Account Details</h3>
+      <div class="info-box mb-lg" id="prophet-bank-account">
+        <p><strong>Bank Name:</strong> <span class="placeholder" data-prophet-field="bankName">[Prophet's bank name]</span></p>
+        <p><strong>Account Name:</strong> <span class="placeholder" data-prophet-field="accountName">[Prophet's account name]</span></p>
+        <p><strong>Account Number:</strong> <span class="placeholder" data-prophet-field="accountNumber">[Prophet's account number]</span></p>
+      </div>
+
+      <div class="eyebrow mt-lg">Give Online</div>
+      <h3 class="mb-lg">Pay by App</h3>
+      <div class="pay-buttons" style="max-width:640px;">
+        <a href="#" data-prophet-href="paypalLink" class="pay-btn pay-btn--paypal" target="_blank" rel="noopener">
+          PayPal
+          <span class="sub">Redirects to PayPal</span>
+        </a>
+        <a href="#" data-prophet-href="opayLink" class="pay-btn pay-btn--opay" target="_blank" rel="noopener">
+          Opay
+          <span class="sub">Nigerian bank apps</span>
+        </a>
+      </div>
+      <p class="form-note mt-lg">Links above go directly to the Prophet's own PayPal/Opay accounts once added via the admin dashboard's "Give to the Prophet" tab.</p>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <!-- ==========================================================================
+       Paystack Inline SDK — only loaded on this page (not the whole site),
+       since only the Give page needs a card-payment popup.
+       ========================================================================== -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <script>
+    /* ==========================================================================
+       GIVE PAGE — category switching + currency tabs + online payment buttons
+       ==========================================================================
+       >>> EDIT BEFORE THIS GOES LIVE <<<
+       1. PAYSTACK_PUBLIC_KEY  — from your Paystack dashboard (Settings > API Keys).
+          Only the PUBLIC key goes here. Never put your secret key in this file
+          or anywhere in the website's code — it must stay server-side only.
+       2. PAYPAL_ME_USERNAME   — your PayPal.me link username (paypal.me/USERNAME).
+          This is for the GENERAL accounts (Tithe/Offering, Welfare, Building
+          Fund). The Prophet's own PayPal link is set separately via the admin
+          dashboard, not here.
+       3. Opay link            — edit the href on the general Opay button above.
+
+       NOTE ON SECURITY: this popup collects payment and Paystack confirms it
+       client-side, which is fine for letting people pay. But for real
+       bookkeeping (recording each gift, sending receipts, protecting against
+       tampered amounts) you should also verify each transaction server-side
+       using a Firebase Cloud Function that calls Paystack's Verify API with
+       your SECRET key. That's a backend addition — ask if you'd like it built.
+       ========================================================================== */
+
+    const PAYSTACK_PUBLIC_KEY = "REPLACE_WITH_YOUR_PAYSTACK_PUBLIC_KEY";
+    const PAYPAL_ME_USERNAME = "REPLACE_WITH_YOUR_PAYPAL_ME_USERNAME";
+
+    // ---- Giving category switching (Tithe/Offering, Welfare, Building Fund, Prophet) ----
+    const generalPanel = document.getElementById("giving-panel-general");
+    const prophetPanel = document.getElementById("giving-panel-prophet");
+    const selectedLabel = document.getElementById("giving-selected-label");
+
+    document.querySelectorAll("[data-giving-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-giving-target]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+
+        const target = btn.getAttribute("data-giving-target");
+        if (target === "prophet") {
+          generalPanel.style.display = "none";
+          prophetPanel.style.display = "";
+        } else {
+          prophetPanel.style.display = "none";
+          generalPanel.style.display = "";
+          selectedLabel.textContent = btn.querySelector(".giving-category__name").textContent;
+        }
+        (target === "prophet" ? prophetPanel : generalPanel).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // ---- Currency tab switching (general accounts panel) ----
+    document.querySelectorAll("[data-currency-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-currency-tab");
+        document.querySelectorAll("[data-currency-tab]").forEach((b) => b.classList.remove("is-active"));
+        document.querySelectorAll("[data-currency-panel]").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        document.querySelector(`[data-currency-panel="${target}"]`).classList.add("is-active");
+      });
+    });
+
+    // ---- Shared helpers ----
+    function getGiveStatus() { return document.getElementById("give-status"); }
+    function showGiveStatus(message, isError) {
+      const el = getGiveStatus();
+      el.textContent = message;
+      el.className = "form-status " + (isError ? "is-error" : "is-success");
+    }
+    function validateGiveInputs() {
+      const amount = parseFloat(document.getElementById("give-amount").value);
+      const email = document.getElementById("give-email").value.trim();
+      if (!amount || amount <= 0) {
+        showGiveStatus("Please enter an amount greater than 0.", true);
+        return null;
+      }
+      if (!email || !email.includes("@")) {
+        showGiveStatus("Please enter a valid email address for your receipt.", true);
+        return null;
+      }
+      const currency = document.getElementById("give-currency").value;
+      return { amount, email, currency };
+    }
+
+    // ---- Pay with Card (Paystack Inline popup) ----
+    document.getElementById("pay-card-btn").addEventListener("click", () => {
+      const values = validateGiveInputs();
+      if (!values) return;
+
+      if (typeof PaystackPop === "undefined") {
+        showGiveStatus("Card payment isn't available right now. Please try again shortly or use another option below.", true);
+        return;
+      }
+
+      const handler = PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: values.email,
+        amount: Math.round(values.amount * 100), // Paystack expects the smallest currency unit (kobo/cents)
+        currency: values.currency, // confirm which currencies are enabled on your Paystack account
+        callback: function (response) {
+          showGiveStatus("Thank you! Payment received — reference: " + response.reference, false);
+        },
+        onClose: function () {
+          // Person closed the popup without paying — no action needed
+        },
+      });
+      handler.openIframe();
+    });
+
+    // ---- Pay with PayPal (redirect to a pre-filled paypal.me link) ----
+    document.getElementById("pay-paypal-btn").addEventListener("click", () => {
+      const values = validateGiveInputs();
+      if (!values) return;
+      const url = `https://www.paypal.com/paypalme/${PAYPAL_ME_USERNAME}/${values.amount}${values.currency}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
