@@ -16,6 +16,7 @@
 
 let currentUser = null;
 let currentRole = null; // "admin" | "editor"
+let isLoggingOut = false;
 
 // Firebase Storage — used for uploading sermon video files directly (as
 // opposed to just linking to YouTube/social media). Wrapped in try/catch
@@ -71,7 +72,7 @@ function requireLogin() {
 
   auth.onAuthStateChanged(async (user) => {
     if (!user) {
-      window.location.href = "admin-login.html";
+      if (!isLoggingOut) window.location.href = "admin-login.html";
       return;
     }
     currentUser = user;
@@ -101,8 +102,13 @@ function requireLogin() {
 }
 
 document.getElementById("admin-logout-btn").addEventListener("click", async () => {
-  await auth.signOut();
-  window.location.href = "admin-login.html";
+  isLoggingOut = true;
+  try {
+    await auth.signOut();
+  } catch(err) {
+    console.error("Sign-out error:", err);
+  }
+  window.location.href = "index.html";
 });
 
 requireLogin();
