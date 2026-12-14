@@ -33,13 +33,12 @@
    ========================================================================== */
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB6dDTOuU4lsb7BGu-N2_uVaPkdipo3tkw",
-  authDomain: "gospel-embassy-assembly.firebaseapp.com",
-  projectId: "gospel-embassy-assembly",
-  storageBucket: "gospel-embassy-assembly.firebasestorage.app",
-  messagingSenderId: "384894955927",
-  appId: "1:384894955927:web:f206a337e9943e633c54d2",
-  measurementId: "G-91KGTN2YY8"
+  apiKey: "REPLACE_WITH_YOUR_API_KEY",
+  authDomain: "REPLACE_WITH_YOUR_PROJECT.firebaseapp.com",
+  projectId: "REPLACE_WITH_YOUR_PROJECT_ID",
+  storageBucket: "REPLACE_WITH_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "REPLACE_WITH_SENDER_ID",
+  appId: "REPLACE_WITH_APP_ID"
 };
 
 // Wrapped in try/catch on purpose: if Firebase isn't configured yet (or the
@@ -308,7 +307,7 @@ async function loadGallery() {
   }
 }
 
-document.addEventListener("partialsLoaded", loadGallery);
+// (old simple gallery loader replaced by loadGalleryPage in section 11)
 
 
 /* ==========================================================================
@@ -870,3 +869,376 @@ document.addEventListener("partialsLoaded", () => {
   setTimeout(initScrollReveal, 1500);
   setTimeout(forceRevealStragglers, 3000);
 });
+
+
+/* ==========================================================================
+   9. PLACEHOLDER CLEAN-UP
+   The amber "[ ... ]" boxes are only meant to be temporary. If you edit the
+   HTML text by hand but forget to delete class="placeholder", the new text
+   would stay amber/italic forever. This removes the amber styling from any
+   placeholder whose text no longer looks like "[something in brackets]".
+   It also re-checks after admin content loads from Firestore.
+   ========================================================================== */
+
+function cleanPlaceholders() {
+  document.querySelectorAll(".placeholder").forEach((el) => {
+    const text = (el.textContent || "").trim();
+    if (text && !/^\[[\s\S]*\]$/.test(text)) {
+      el.classList.remove("placeholder");
+      el.style.display = el.style.display === "inline-block" ? "" : el.style.display;
+    }
+  });
+}
+
+document.addEventListener("partialsLoaded", () => {
+  cleanPlaceholders();
+  // Firestore content arrives a moment later — re-check whenever the page changes.
+  let timer = null;
+  new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(cleanPlaceholders, 150);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+});
+
+
+/* ==========================================================================
+   10. GIVING ACCOUNTS (Give page)
+   Reads the Firestore "givingAccounts" collection — as many accounts as the
+   admin wants, each marked "church" or "prophet" — and shows them as cards
+   with a Copy button. If none exist yet, the older per-currency tabs
+   ("bankAccounts") and the single Prophet account stay exactly as they were.
+
+   givingAccounts/{id} { owner, currency, label, bankName, accountName,
+                         accountNumber, extraDetails, order }
+   ========================================================================== */
+
+function escHTML(str) {
+  return String(str === undefined || str === null ? "" : str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function givingAccountCardHTML(a) {
+  const row = (label, value, copyable) => value
+    ? `<div class="acct-card__row"><span class="acct-card__label">${label}</span><span class="acct-card__value">${escHTML(value)}</span>${copyable ? `<button type="button" class="acct-card__copy" data-copy="${escHTML(value)}">Copy</button>` : ""}</div>`
+    : "";
+  return `
+    <div class="acct-card">
+      <div class="acct-card__head">
+        <h4>${escHTML(a.label || a.bankName || "Account")}</h4>
+        ${a.currency ? `<span class="acct-card__badge">${escHTML(a.currency)}</span>` : ""}
+      </div>
+      ${row("Bank", a.bankName)}
+      ${row("Account Name", a.accountName)}
+      ${row("Account Number", a.accountNumber, true)}
+      ${a.extraDetails ? `<div class="acct-card__extra">${escHTML(a.extraDetails)}</div>` : ""}
+    </div>`;
+}
+
+async function loadGivingAccounts() {
+  const tabs = document.querySelector("#giving-panel-general .currency-tabs");
+  const prophetBox = document.getElementById("prophet-bank-account");
+  if (!tabs && !prophetBox) return;
+
+  let accounts = [];
+  try {
+    const snap = await db.collection("givingAccounts").get();
+    accounts = snap.docs.map((d) => d.data());
+  } catch (err) {
+    console.error("Error loading giving accounts:", err);
+    return; // leave the older account display in place
+  }
+  accounts.sort((x, y) => (x.order ?? 9999) - (y.order ?? 9999));
+
+  const church = accounts.filter((a) => a.owner !== "prophet");
+  const prophet = accounts.filter((a) => a.owner === "prophet");
+
+  if (tabs && church.length && !document.getElementById("giving-accounts-church")) {
+    tabs.style.display = "none";
+    document.querySelectorAll("#giving-panel-general .currency-panel").forEach((p) => (p.style.display = "none"));
+    const box = document.createElement("div");
+    box.id = "giving-accounts-church";
+    box.className = "acct-grid";
+    box.innerHTML = church.map(givingAccountCardHTML).join("");
+    tabs.parentNode.insertBefore(box, tabs);
+  }
+  if (prophetBox && prophet.length && !document.getElementById("giving-accounts-prophet")) {
+    prophetBox.style.display = "none";
+    const box = document.createElement("div");
+    box.id = "giving-accounts-prophet";
+    box.className = "acct-grid mb-lg";
+    box.innerHTML = prophet.map(givingAccountCardHTML).join("");
+    prophetBox.parentNode.insertBefore(box, prophetBox);
+  }
+}
+
+document.addEventListener("partialsLoaded", loadGivingAccounts);
+
+// Copy buttons (works for cards added after page load)
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  const text = btn.getAttribute("data-copy");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e2) { /* ignore */ }
+    ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = "Copied ✓";
+  btn.classList.add("is-done");
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("is-done"); }, 1800);
+});
+
+
+/* ==========================================================================
+   11. PHOTOS — SLIDESHOW, GALLERY, LIGHTBOX
+   Photos live on Cloudinary (free) and their links are saved in the
+   Firestore "galleryImages" collection by the admin dashboard.
+     galleryImages/{id} { url, caption, category, featured, uploadedAt }
+   - Any <div data-slideshow="home"> or "gallery" becomes an auto-advancing
+     slideshow.
+   - The Gallery page gets a slideshow, category filters, a photo grid with
+     "Load more", and a full-screen viewer.
+   ========================================================================== */
+
+// Asks Cloudinary for a smaller, auto-optimised copy of a photo (faster on phones).
+// Photos hosted anywhere else are returned unchanged.
+function optimizedImg(url, width) {
+  if (!url || url.indexOf("res.cloudinary.com") < 0 || url.indexOf("/upload/") < 0) return url;
+  if (/\/upload\/[a-z]{1,3}_[^/]*\//.test(url)) return url; // already transformed
+  return url.replace("/upload/", `/upload/f_auto,q_auto,w_${width}/`);
+}
+
+let galleryPhotosPromise = null;
+function fetchGalleryPhotos() {
+  if (!galleryPhotosPromise) {
+    galleryPhotosPromise = db.collection("galleryImages").orderBy("uploadedAt", "desc").limit(200).get()
+      .then((snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((p) => p.url));
+  }
+  return galleryPhotosPromise;
+}
+
+/* ---- Slideshow ---- */
+function buildSlideshow(host, photos, opts) {
+  const interval = (opts && opts.interval) || 5000;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const many = photos.length > 12;
+  host.innerHTML = `
+    <div class="slideshow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photo slideshow">
+      <div class="slideshow__stage">
+        ${photos.map((p, i) => `
+          <figure class="slideshow__slide" aria-hidden="true">
+            <img data-src="${escHTML(optimizedImg(p.url, 1600))}" alt="${escHTML(p.caption || "Church photo")}" />
+            ${p.caption ? `<figcaption>${escHTML(p.caption)}</figcaption>` : ""}
+          </figure>`).join("")}
+      </div>
+      ${photos.length > 1 ? `
+        <button type="button" class="slideshow__nav slideshow__nav--prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="slideshow__nav slideshow__nav--next" aria-label="Next photo">&#8250;</button>
+        <button type="button" class="slideshow__toggle" aria-label="Pause slideshow">&#10074;&#10074;</button>
+        <div class="slideshow__bar"><span></span></div>
+        ${many ? `<div class="slideshow__count"></div>` : `<div class="slideshow__dots">${photos.map((_, i) => `<button type="button" aria-label="Go to photo ${i + 1}"></button>`).join("")}</div>`}
+      ` : ""}
+    </div>`;
+
+  const root = host.querySelector(".slideshow");
+  const slides = Array.from(root.querySelectorAll(".slideshow__slide"));
+  const dots = Array.from(root.querySelectorAll(".slideshow__dots button"));
+  const bar = root.querySelector(".slideshow__bar span");
+  const count = root.querySelector(".slideshow__count");
+  const toggle = root.querySelector(".slideshow__toggle");
+  let index = 0, elapsed = 0, last = 0;
+  let hoverPause = false, userPause = reduceMotion;
+
+  function load(i) {
+    const img = slides[(i + slides.length) % slides.length].querySelector("img");
+    if (img && !img.src && img.dataset.src) img.src = img.dataset.src;
+  }
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      s.classList.toggle("is-active", n === index);
+      s.setAttribute("aria-hidden", n === index ? "false" : "true");
+    });
+    dots.forEach((d, n) => d.classList.toggle("is-active", n === index));
+    if (count) count.textContent = `${index + 1} / ${slides.length}`;
+    load(index); load(index + 1); load(index - 1);
+    elapsed = 0;
+    if (bar) bar.style.width = "0%";
+  }
+  function tick(now) {
+    const dt = last ? now - last : 0;
+    last = now;
+    if (slides.length > 1 && !hoverPause && !userPause && !document.hidden) {
+      elapsed += dt;
+      if (bar) bar.style.width = Math.min(100, (elapsed / interval) * 100) + "%";
+      if (elapsed >= interval) show(index + 1);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  show(0);
+  if (slides.length > 1) {
+    root.querySelector(".slideshow__nav--prev").addEventListener("click", () => show(index - 1));
+    root.querySelector(".slideshow__nav--next").addEventListener("click", () => show(index + 1));
+    dots.forEach((d, n) => d.addEventListener("click", () => show(n)));
+    function syncToggle() {
+      toggle.innerHTML = userPause ? "&#9654;" : "&#10074;&#10074;";
+      toggle.setAttribute("aria-label", userPause ? "Play slideshow" : "Pause slideshow");
+    }
+    syncToggle();
+    toggle.addEventListener("click", () => { userPause = !userPause; syncToggle(); });
+    root.addEventListener("mouseenter", () => (hoverPause = true));
+    root.addEventListener("mouseleave", () => (hoverPause = false));
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+    // swipe on phones
+    let sx = null;
+    root.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; hoverPause = true; }, { passive: true });
+    root.addEventListener("touchend", (e) => {
+      hoverPause = false;
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) show(dx < 0 ? index + 1 : index - 1);
+      sx = null;
+    }, { passive: true });
+    requestAnimationFrame(tick);
+  }
+  // tapping a photo opens it full-screen
+  if (opts && opts.onOpen) {
+    root.querySelector(".slideshow__stage").addEventListener("click", () => opts.onOpen(index));
+    root.querySelector(".slideshow__stage").style.cursor = "zoom-in";
+  }
+}
+
+/* ---- Full-screen viewer ---- */
+function openLightbox(photos, start) {
+  let i = start;
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.innerHTML = `
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous photo">&#8249;</button>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next photo">&#8250;</button>`;
+  document.body.appendChild(box);
+  document.body.style.overflow = "hidden";
+  const img = box.querySelector("img");
+  const cap = box.querySelector("figcaption");
+  function render() {
+    const p = photos[i];
+    img.src = optimizedImg(p.url, 2000);
+    img.alt = p.caption || "Church photo";
+    cap.textContent = p.caption || "";
+  }
+  function close() {
+    box.remove();
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", onKey);
+  }
+  function go(n) { i = (i + n + photos.length) % photos.length; render(); }
+  function onKey(e) {
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "ArrowRight") go(1);
+  }
+  box.querySelector(".lightbox__close").addEventListener("click", close);
+  box.querySelector(".lightbox__nav--prev").addEventListener("click", () => go(-1));
+  box.querySelector(".lightbox__nav--next").addEventListener("click", () => go(1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", onKey);
+  render();
+}
+
+/* ---- Gallery page ---- */
+async function loadGalleryPage() {
+  const target = document.getElementById("gallery-grid");
+  if (!target) return;
+  try {
+    const photos = await fetchGalleryPhotos();
+    if (!photos.length) {
+      target.innerHTML = `<div class="state-msg">No photos uploaded yet. Once added in the admin panel, they'll appear here.</div>`;
+      return;
+    }
+    target.classList.remove("grid", "grid--4");
+    target.innerHTML = `
+      <div id="gallery-slideshow" class="mb-lg"></div>
+      <div class="gallery-filters" id="gallery-filters"></div>
+      <div class="grid grid--4" id="gallery-items"></div>
+      <div class="gallery-more"><button type="button" class="btn btn--outline-navy" id="gallery-more-btn">Load more photos</button></div>`;
+
+    buildSlideshow(document.getElementById("gallery-slideshow"), photos, { onOpen: (n) => openLightbox(photos, n) });
+
+    const cats = Array.from(new Set(photos.map((p) => (p.category || "").trim()).filter(Boolean)));
+    const filtersEl = document.getElementById("gallery-filters");
+    const itemsEl = document.getElementById("gallery-items");
+    const moreBtn = document.getElementById("gallery-more-btn");
+    const PAGE = 12;
+    let current = "All", shown = PAGE;
+
+    function paint() {
+      const list = current === "All" ? photos : photos.filter((p) => (p.category || "").trim() === current);
+      itemsEl.innerHTML = list.slice(0, shown).map((p, n) => `
+        <button type="button" class="gallery-item" data-open="${n}" aria-label="Open photo: ${escHTML(p.caption || "Church photo")}">
+          <img src="${escHTML(optimizedImg(p.url, 600))}" alt="${escHTML(p.caption || "Church photo")}" loading="lazy" />
+        </button>`).join("");
+      moreBtn.parentNode.style.display = list.length > shown ? "" : "none";
+      itemsEl.querySelectorAll("[data-open]").forEach((b) =>
+        b.addEventListener("click", () => openLightbox(list, Number(b.getAttribute("data-open")))));
+    }
+    if (cats.length) {
+      filtersEl.innerHTML = ["All", ...cats].map((c) => `<button type="button" class="${c === "All" ? "is-active" : ""}" data-cat="${escHTML(c)}">${escHTML(c)}</button>`).join("");
+      filtersEl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        filtersEl.querySelectorAll("button").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        current = b.getAttribute("data-cat");
+        shown = PAGE;
+        paint();
+      }));
+    }
+    moreBtn.addEventListener("click", () => { shown += PAGE; paint(); });
+    paint();
+  } catch (err) {
+    console.error("Error loading gallery:", err);
+    target.innerHTML = `<div class="state-msg">Unable to load the gallery right now. (Firebase may not be configured yet.)</div>`;
+  }
+}
+document.addEventListener("partialsLoaded", loadGalleryPage);
+
+/* ---- Homepage slideshow (any <div data-slideshow="home">) ---- */
+async function loadHomeSlideshow() {
+  let host = document.querySelector('[data-slideshow="home"]');
+  if (!host) {
+    // No slideshow block in index.html? Add one automatically right after the hero.
+    const hero = document.body.getAttribute("data-page") === "home" && document.querySelector(".hero");
+    if (!hero) return;
+    const sec = document.createElement("section");
+    sec.className = "section";
+    sec.style.display = "none";
+    sec.innerHTML = '<div class="container"><div class="section__head section__head--center"><div class="eyebrow">Life at Gospel Embassy</div><h2>Moments of Worship</h2></div><div data-slideshow="home"></div></div>';
+    hero.after(sec);
+    host = sec.querySelector("[data-slideshow]");
+  }
+  try {
+    let photos = await fetchGalleryPhotos();
+    const featured = photos.filter((p) => p.featured);
+    photos = featured.length ? featured : photos.slice(0, 10);
+    if (!photos.length) return; // nothing yet — the section stays hidden
+    const section = host.closest("section");
+    if (section) section.style.display = "";
+    buildSlideshow(host, photos, { onOpen: null });
+  } catch (err) {
+    console.error("Error loading homepage slideshow:", err);
+  }
+}
+document.addEventListener("partialsLoaded", loadHomeSlideshow);

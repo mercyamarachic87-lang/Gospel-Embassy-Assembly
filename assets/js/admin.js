@@ -16,6 +16,8 @@
 
 let currentUser = null;
 let currentRole = null; // "admin" | "editor"
+// Set to true the moment the person clicks Log Out, so the login guard below
+// doesn't also try to send them to the login page while sign-out completes.
 let isLoggingOut = false;
 
 // Firebase Storage — used for uploading sermon video files directly (as
@@ -72,6 +74,9 @@ function requireLogin() {
 
   auth.onAuthStateChanged(async (user) => {
     if (!user) {
+      // Someone who is simply not signed in (e.g. opened admin.html directly)
+      // goes to the login page. An intentional logout is handled by the
+      // Log Out button below, which sends them to the public homepage instead.
       if (!isLoggingOut) window.location.href = "admin-login.html";
       return;
     }
@@ -101,11 +106,12 @@ function requireLogin() {
   });
 }
 
+// Log Out: sign out, then land on the public homepage (not the login page).
 document.getElementById("admin-logout-btn").addEventListener("click", async () => {
   isLoggingOut = true;
   try {
     await auth.signOut();
-  } catch(err) {
+  } catch (err) {
     console.error("Sign-out error:", err);
   }
   window.location.href = "index.html";
@@ -129,8 +135,9 @@ const NAV_ITEMS = [
   { id: "blogPosts", label: "Devotionals", roles: ["admin", "editor"] },
   { id: "documents", label: "Documents", roles: ["admin", "editor"] },
   { id: "giving-info", label: "Giving Info", roles: ["admin"] },
-  { id: "bank-accounts", label: "Bank Accounts", roles: ["admin"] },
+  { id: "giving-accounts", label: "Giving Accounts", roles: ["admin"] },
   { id: "prophet-giving", label: "Give to the Prophet", roles: ["admin"] },
+  { id: "photo-settings", label: "Photo Settings", roles: ["admin"] },
   { id: "submissions", label: "Submissions", roles: ["admin"] },
   { id: "users", label: "Admin Users", roles: ["admin"] },
 ];
@@ -159,11 +166,12 @@ function showSection(sectionId) {
     specialProgrammes: () => renderCollection("specialProgrammes"),
     sermons: () => renderCollection("sermons"),
     events: () => renderCollection("events"),
-    galleryImages: () => renderCollection("galleryImages"),
+    galleryImages: renderGallery,
     blogPosts: () => renderCollection("blogPosts"),
     documents: () => renderCollection("documents"),
     "giving-info": () => renderSingleDoc("givingInfo", "main", GIVING_INFO_FIELDS, "Giving Info", "General giving instructions and payment gateway keys. For per-currency bank account details, use the \"Bank Accounts\" tab."),
-    "bank-accounts": renderBankAccounts,
+    "giving-accounts": () => renderCollection("givingAccounts"),
+    "photo-settings": renderPhotoSettings,
     "prophet-giving": () => renderSingleDoc("prophetGiving", "main", PROPHET_GIVING_FIELDS, "Give to the Prophet", "A separate, personal account — kept apart from the church's general accounts on purpose. Card payment isn't offered for this one (see note on the Give page); PayPal/Opay links here go straight to these accounts."),
     submissions: renderSubmissions,
     users: renderUsers,
@@ -189,7 +197,7 @@ const COLLECTIONS = {
     fields: [
       { key: "name", label: "Name", type: "text", required: true },
       { key: "title", label: "Title", type: "text" },
-      { key: "photoUrl", label: "Photo URL", type: "text" },
+      { key: "photoUrl", label: "Photo", type: "image" },
       { key: "bio", label: "Bio", type: "textarea" },
       { key: "order", label: "Display Order", type: "number" },
     ],
@@ -231,7 +239,7 @@ const COLLECTIONS = {
       { key: "title", label: "Title", type: "text", required: true },
       { key: "speaker", label: "Speaker", type: "text" },
       { key: "date", label: "Date", type: "date" },
-      { key: "thumbnailUrl", label: "Thumbnail Image URL", type: "text" },
+      { key: "thumbnailUrl", label: "Thumbnail Image", type: "image" },
       { key: "uploadedVideoUrl", label: "Upload Video File (downloads to visitor's device when tapped)", type: "file" },
       { key: "videoUrl", label: "OR External Link — YouTube/Facebook/Instagram/etc. (opens in new tab when tapped)", type: "text" },
       { key: "audioUrl", label: "Audio URL", type: "text" },
@@ -250,9 +258,27 @@ const COLLECTIONS = {
       { key: "date", label: "Date", type: "date" },
       { key: "time", label: "Time", type: "text" },
       { key: "location", label: "Location", type: "text" },
-      { key: "flyerUrl", label: "Flyer Image URL", type: "text" },
+      { key: "flyerUrl", label: "Flyer Image", type: "image" },
       { key: "registrationEnabled", label: "Allow Registration", type: "checkbox" },
       { key: "description", label: "Description", type: "textarea" },
+    ],
+  },
+  givingAccounts: {
+    label: "Giving Accounts",
+    subtitle: "Add as many bank accounts as you need. Each one appears as a card on the Give page with a Copy button. Choose \"church\" for the Tithe / Offering / Welfare / Building Fund accounts, or \"prophet\" for the Give to the Prophet page. Use \"Display Order\" (1, 2, 3…) to arrange them.",
+    orderBy: "order",
+    orderDir: "asc",
+    clientSort: true,
+    columns: ["label", "owner", "currency", "bankName", "accountNumber"],
+    fields: [
+      { key: "label", label: "Title (e.g. Naira Account, Dollar Account)", type: "text", required: true },
+      { key: "owner", label: "Who is this account for?", type: "select", options: ["church", "prophet"] },
+      { key: "currency", label: "Currency (e.g. NGN, USD, EUR, GBP, ZAR)", type: "text" },
+      { key: "bankName", label: "Bank Name", type: "text" },
+      { key: "accountName", label: "Account Name", type: "text" },
+      { key: "accountNumber", label: "Account Number", type: "text" },
+      { key: "extraDetails", label: "Other details — IBAN, SWIFT, Sort Code, Routing Number… (one per line)", type: "textarea" },
+      { key: "order", label: "Display Order", type: "number" },
     ],
   },
   galleryImages: {
@@ -278,7 +304,7 @@ const COLLECTIONS = {
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "author", label: "Author", type: "text" },
-      { key: "coverImageUrl", label: "Cover Image URL", type: "text" },
+      { key: "coverImageUrl", label: "Cover Image", type: "image" },
       { key: "status", label: "Status", type: "select", options: ["draft", "published"] },
       { key: "content", label: "Content", type: "textarea" },
     ],
@@ -303,7 +329,7 @@ const CHURCH_INFO_FIELDS = [
   { key: "mission", label: "Mission Statement", type: "textarea" },
   { key: "vision", label: "Vision Statement", type: "textarea" },
   { key: "history", label: "History / About", type: "textarea" },
-  { key: "logoUrl", label: "Logo URL", type: "text" },
+  { key: "logoUrl", label: "Logo", type: "image" },
   { key: "address", label: "Address", type: "text" },
   { key: "phone", label: "Phone", type: "text" },
   { key: "email", label: "Email", type: "text" },
@@ -414,6 +440,19 @@ function fieldToInputHTML(field, value) {
   if (field.type === "number") {
     return `<div class="field"><label for="${id}">${field.label}</label><input type="number" id="${id}" data-field="${field.key}" value="${val}" /></div>`;
   }
+  if (field.type === "image") {
+    return `<div class="field"><label for="${id}">${field.label}</label>
+      <div class="img-field">
+        <div class="img-field__row">
+          <div class="img-field__preview" style="${val ? `background-image:url('${escapeHTML(val)}')` : ""}"></div>
+          <div class="img-field__controls">
+            <input type="text" id="${id}" data-field="${field.key}" value="${escapeHTML(val)}" placeholder="Upload a photo below, or paste a link" />
+            <input type="file" class="img-file-input" accept="image/*" />
+            <div class="img-field__status"></div>
+          </div>
+        </div>
+      </div></div>`;
+  }
   if (field.type === "file") {
     const existingNote = val
       ? `<p class="form-note" style="margin-top:6px;">Current file: <a href="${val}" target="_blank" rel="noopener">view</a> — choosing a new file below replaces it.</p>`
@@ -503,6 +542,7 @@ async function renderCollection(collectionKey) {
   document.getElementById("admin-cancel-btn").addEventListener("click", closeForm);
 
   document.getElementById("admin-save-btn").addEventListener("click", async () => {
+    if (document.querySelector(".img-field.is-uploading")) { alert("A photo is still uploading — please wait a moment, then press Save."); return; }
     const saveBtn = document.getElementById("admin-save-btn");
     const originalBtnText = saveBtn.textContent;
     saveBtn.disabled = true;
@@ -552,7 +592,14 @@ async function renderCollection(collectionKey) {
   async function loadTable() {
     const wrap = document.getElementById("admin-table-wrap");
     try {
-      const snap = await db.collection(collectionKey).orderBy(config.orderBy, config.orderDir || "asc").get();
+      let snap;
+      if (config.clientSort) {
+        // fetch everything, then sort here (so items with no "order" yet still show up)
+        snap = await db.collection(collectionKey).get();
+        snap.docs.sort((a, b) => (a.data()[config.orderBy] ?? 9999) - (b.data()[config.orderBy] ?? 9999));
+      } else {
+        snap = await db.collection(collectionKey).orderBy(config.orderBy, config.orderDir || "asc").get();
+      }
       if (snap.empty) {
         wrap.innerHTML = `<div class="admin-empty">Nothing here yet — click "Add New" above to create the first one.</div>`;
         return;
@@ -634,6 +681,7 @@ async function renderSingleDoc(collectionKey, docId, fields, label, subtitle) {
   fieldsContainer.innerHTML = fields.map((f) => fieldToInputHTML(f, existing[f.key])).join("");
 
   document.getElementById("admin-singledoc-save").addEventListener("click", async () => {
+    if (document.querySelector(".img-field.is-uploading")) { alert("A photo is still uploading — please wait a moment, then press Save."); return; }
     const data = readFormValues(fields, fieldsContainer);
     const statusEl = document.getElementById("admin-singledoc-status");
     try {
@@ -710,6 +758,280 @@ async function loadBankAccountForm(code) {
       statusEl.className = "form-status is-error";
     }
   });
+}
+
+/* ==========================================================================
+   5c. PHOTOS — Cloudinary (free) uploads
+   Photos are sent straight from the browser to Cloudinary using an
+   "unsigned upload preset" (no secret key needed — and none is stored here).
+   The cloud name + preset name are saved from the "Photo Settings" tab into
+   Firestore (siteSettings/photos). Only the resulting image LINK is stored
+   with each leader / event / gallery photo.
+   ========================================================================== */
+
+let photoSettingsCache = null;
+async function getPhotoSettings(force) {
+  if (photoSettingsCache && !force) return photoSettingsCache;
+  const doc = await db.collection("siteSettings").doc("photos").get();
+  photoSettingsCache = doc.exists ? doc.data() : {};
+  return photoSettingsCache;
+}
+
+// Shrinks big phone photos (e.g. 6 MB) to ~2000px wide before uploading — faster and within free limits.
+function compressImage(file, maxDim = 2000, quality = 0.85) {
+  return new Promise((resolve) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return resolve(file);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      if (scale === 1 && file.size < 1.5 * 1024 * 1024) return resolve(file);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => resolve(blob && blob.size < file.size ? blob : file), "image/jpeg", quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
+// Uploads one image; resolves with its https link.
+async function uploadImage(file, onProgress) {
+  const s = await getPhotoSettings();
+  if (!s.cloudName || !s.uploadPreset) {
+    throw new Error("Photo uploads aren't set up yet — open the \"Photo Settings\" tab and enter your Cloudinary details (an Admin has to do this once).");
+  }
+  const blob = await compressImage(file);
+  return new Promise((resolve, reject) => {
+    const fd = new FormData();
+    fd.append("file", blob, file.name || "photo.jpg");
+    fd.append("upload_preset", s.uploadPreset);
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `https://api.cloudinary.com/v1_1/${encodeURIComponent(s.cloudName)}/image/upload`);
+    xhr.upload.onprogress = (e) => { if (onProgress && e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100)); };
+    xhr.onload = () => {
+      let body = {};
+      try { body = JSON.parse(xhr.responseText); } catch (e) { /* ignore */ }
+      if (xhr.status >= 200 && xhr.status < 300 && body.secure_url) resolve(body.secure_url);
+      else reject(new Error((body.error && body.error.message) || `Upload failed (${xhr.status}).`));
+    };
+    xhr.onerror = () => reject(new Error("Couldn't reach the photo service — check your internet connection."));
+    xhr.send(fd);
+  });
+}
+
+// Image fields (leaders, events, etc.): choosing a file uploads it and fills in the link.
+document.addEventListener("change", async (e) => {
+  const input = e.target.closest && e.target.closest(".img-file-input");
+  if (!input || !input.files[0]) return;
+  const wrap = input.closest(".img-field");
+  const textEl = wrap.querySelector('input[type="text"]');
+  const statusEl = wrap.querySelector(".img-field__status");
+  const preview = wrap.querySelector(".img-field__preview");
+  wrap.classList.add("is-uploading");
+  statusEl.className = "img-field__status";
+  statusEl.textContent = "Uploading… 0%";
+  try {
+    const url = await uploadImage(input.files[0], (pct) => (statusEl.textContent = `Uploading… ${pct}%`));
+    textEl.value = url;
+    preview.style.backgroundImage = `url('${url}')`;
+    statusEl.textContent = "Uploaded ✓ — now press Save.";
+    statusEl.classList.add("is-ok");
+  } catch (err) {
+    statusEl.textContent = err.message;
+    statusEl.classList.add("is-error");
+  } finally {
+    wrap.classList.remove("is-uploading");
+    input.value = "";
+  }
+});
+// Pasting a link into the box updates the preview too
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (!el.closest || !el.closest(".img-field") || el.type !== "text") return;
+  const preview = el.closest(".img-field").querySelector(".img-field__preview");
+  preview.style.backgroundImage = el.value ? `url('${el.value.replace(/'/g, "%27")}')` : "";
+});
+
+async function renderPhotoSettings() {
+  const content = document.getElementById("admin-content");
+  content.innerHTML = `
+    <h2>Photo Settings</h2>
+    <p class="admin-subtitle">One-time setup for photo uploads (free, no card needed). Create a free Cloudinary account, then paste two things here: your <strong>Cloud name</strong> and the name of an <strong>unsigned upload preset</strong>. Never paste an API secret here.</p>
+    <div class="admin-form-panel is-open">
+      <div class="admin-form-row" id="photo-settings-fields"></div>
+      <div class="admin-form-actions">
+        <button class="btn btn--gold btn--sm" id="photo-settings-save">Save</button>
+        <button class="btn btn--outline-navy btn--sm" id="photo-settings-test">Save &amp; test upload</button>
+      </div>
+      <div id="photo-settings-status" class="form-status"></div>
+    </div>`;
+  const fields = [
+    { key: "cloudName", label: "Cloudinary Cloud Name", type: "text" },
+    { key: "uploadPreset", label: "Unsigned Upload Preset Name", type: "text" },
+  ];
+  const box = document.getElementById("photo-settings-fields");
+  let existing = {};
+  try { existing = await getPhotoSettings(true); } catch (err) { console.error(err); }
+  box.innerHTML = fields.map((f) => fieldToInputHTML(f, existing[f.key])).join("");
+  const statusEl = document.getElementById("photo-settings-status");
+
+  async function save() {
+    const data = readFormValues(fields, box);
+    data.cloudName = data.cloudName.trim();
+    data.uploadPreset = data.uploadPreset.trim();
+    await db.collection("siteSettings").doc("photos").set(data, { merge: true });
+    photoSettingsCache = null;
+  }
+  document.getElementById("photo-settings-save").addEventListener("click", async () => {
+    try { await save(); statusEl.textContent = "Saved."; statusEl.className = "form-status is-success"; }
+    catch (err) { console.error(err); statusEl.textContent = "Couldn't save — check Firebase rules (siteSettings)."; statusEl.className = "form-status is-error"; }
+  });
+  document.getElementById("photo-settings-test").addEventListener("click", async () => {
+    statusEl.className = "form-status"; statusEl.textContent = "Testing…";
+    try {
+      await save();
+      const c = document.createElement("canvas"); c.width = c.height = 16;
+      const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+      await uploadImage(new File([blob], "test.png", { type: "image/png" }));
+      statusEl.textContent = "Success — photo uploads are working.";
+      statusEl.className = "form-status is-success";
+    } catch (err) {
+      statusEl.textContent = "Test failed: " + err.message;
+      statusEl.className = "form-status is-error";
+    }
+  });
+}
+
+/* ==========================================================================
+   5d. GALLERY MANAGER — upload many photos at once, edit, replace, delete
+   ========================================================================== */
+
+async function renderGallery() {
+  const content = document.getElementById("admin-content");
+  content.innerHTML = `
+    <h2>Gallery</h2>
+    <p class="admin-subtitle">Photos here play as an automatic slideshow on the Gallery page. Tick "Show on homepage slideshow" for the best ones — if none are ticked, the 10 newest play on the homepage.</p>
+    <div class="upload-zone" id="gal-zone">
+      <p style="margin:0 0 10px;"><strong>Drag photos here</strong> or choose them (you can select many at once)</p>
+      <input type="file" id="gal-files" accept="image/*" multiple />
+      <div class="admin-form-row" style="margin-top:14px;text-align:left;">
+        <div class="field"><label for="gal-cat">Category (optional, e.g. Worship, Outreach)</label><input type="text" id="gal-cat" /></div>
+        <div class="field field-check" style="align-self:end;"><input type="checkbox" id="gal-feat" /><label for="gal-feat" style="margin:0;">Show on homepage slideshow</label></div>
+      </div>
+      <button class="btn btn--gold btn--sm" id="gal-start">Upload photos</button>
+      <ul class="upload-list" id="gal-list"></ul>
+    </div>
+    <div id="gal-grid"><div class="state-msg">Loading…</div></div>`;
+
+  const zone = document.getElementById("gal-zone");
+  const filesEl = document.getElementById("gal-files");
+  const listEl = document.getElementById("gal-list");
+  let queue = [];
+
+  function setQueue(files) {
+    queue = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    listEl.innerHTML = queue.map((f) => `<li>${escapeHTML(f.name)}</li>`).join("");
+  }
+  filesEl.addEventListener("change", () => setQueue(filesEl.files));
+  zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("is-over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("is-over"));
+  zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("is-over"); setQueue(e.dataTransfer.files); });
+
+  document.getElementById("gal-start").addEventListener("click", async () => {
+    if (!queue.length) { alert("Choose one or more photos first."); return; }
+    const btn = document.getElementById("gal-start");
+    btn.disabled = true;
+    const category = document.getElementById("gal-cat").value.trim();
+    const featured = document.getElementById("gal-feat").checked;
+    const items = listEl.querySelectorAll("li");
+    let okCount = 0;
+    for (let i = 0; i < queue.length; i++) {
+      items[i].textContent = `${queue[i].name} — uploading…`;
+      try {
+        const url = await uploadImage(queue[i], (p) => (items[i].textContent = `${queue[i].name} — ${p}%`));
+        await db.collection("galleryImages").add({
+          url, caption: "", category, featured,
+          uploadedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        });
+        items[i].textContent = `${queue[i].name} — done ✓`;
+        okCount++;
+      } catch (err) {
+        console.error(err);
+        items[i].textContent = `${queue[i].name} — failed: ${err.message}`;
+      }
+    }
+    btn.disabled = false;
+    queue = []; filesEl.value = "";
+    if (okCount) loadGrid();
+  });
+
+  async function loadGrid() {
+    const grid = document.getElementById("gal-grid");
+    try {
+      const snap = await db.collection("galleryImages").orderBy("uploadedAt", "desc").limit(200).get();
+      if (snap.empty) { grid.innerHTML = `<div class="admin-empty">No photos yet — upload some above.</div>`; return; }
+      grid.innerHTML = `<div class="admin-photo-grid">${snap.docs.map((d) => {
+        const g = d.data();
+        return `
+          <div class="admin-photo" data-id="${d.id}">
+            <img src="${escapeHTML(g.url || "")}" alt="" loading="lazy" />
+            <div class="admin-photo__body">
+              <input type="text" data-k="caption" placeholder="Caption" value="${escapeHTML(g.caption || "")}" />
+              <input type="text" data-k="category" placeholder="Category" value="${escapeHTML(g.category || "")}" />
+              <label class="admin-photo__feat"><input type="checkbox" data-k="featured" ${g.featured ? "checked" : ""} /> Homepage slideshow</label>
+              <div class="admin-photo__btns">
+                <button data-act="save">Save</button>
+                <button data-act="replace">Replace photo</button>
+                <button data-act="delete" class="danger">Delete</button>
+                <input type="file" accept="image/*" hidden />
+              </div>
+              <div class="img-field__status"></div>
+            </div>
+          </div>`;
+      }).join("")}</div>`;
+
+      grid.querySelectorAll(".admin-photo").forEach((card) => {
+        const id = card.getAttribute("data-id");
+        const status = card.querySelector(".img-field__status");
+        const fileInput = card.querySelector('input[type="file"]');
+        card.querySelector('[data-act="save"]').addEventListener("click", async () => {
+          try {
+            await db.collection("galleryImages").doc(id).set({
+              caption: card.querySelector('[data-k="caption"]').value,
+              category: card.querySelector('[data-k="category"]').value.trim(),
+              featured: card.querySelector('[data-k="featured"]').checked,
+            }, { merge: true });
+            status.className = "img-field__status is-ok"; status.textContent = "Saved ✓";
+          } catch (err) { status.className = "img-field__status is-error"; status.textContent = "Couldn't save."; }
+        });
+        card.querySelector('[data-act="replace"]').addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", async () => {
+          if (!fileInput.files[0]) return;
+          status.className = "img-field__status"; status.textContent = "Uploading…";
+          try {
+            const url = await uploadImage(fileInput.files[0], (p) => (status.textContent = `Uploading… ${p}%`));
+            await db.collection("galleryImages").doc(id).set({ url }, { merge: true });
+            card.querySelector("img").src = url;
+            status.className = "img-field__status is-ok"; status.textContent = "Photo replaced ✓";
+          } catch (err) { status.className = "img-field__status is-error"; status.textContent = err.message; }
+          fileInput.value = "";
+        });
+        card.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+          if (!confirm("Remove this photo from the website?")) return;
+          await db.collection("galleryImages").doc(id).delete();
+          card.remove();
+        });
+      });
+    } catch (err) {
+      console.error(err);
+      grid.innerHTML = `<div class="admin-empty">Unable to load photos — check Firebase configuration.</div>`;
+    }
+  }
+  loadGrid();
 }
 
 /* ==========================================================================
