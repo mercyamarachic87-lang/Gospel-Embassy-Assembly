@@ -350,7 +350,9 @@ const CHURCH_INFO_FIELDS = [
 
 const GIVING_INFO_FIELDS = [
   { key: "gateway", label: "Payment Gateway Name", type: "text" },
-  { key: "gatewayPublicKey", label: "Gateway Public Key", type: "text" },
+  { key: "gatewayPublicKey", label: "Paystack PUBLIC key (starts with pk_ — never paste the secret key, sk_). Card button shows once this is saved.", type: "text" },
+  { key: "paypalUsername", label: "PayPal.me username (the part after paypal.me/). PayPal button shows once this is saved.", type: "text" },
+  { key: "opayLink", label: "Opay payment link (starts with https://). Opay button shows once this is saved.", type: "text" },
   { key: "instructions", label: "General Giving Instructions", type: "textarea" },
   { key: "titheOfferingNote", label: "Tithe / Offering Category Note", type: "textarea" },
   { key: "welfareNote", label: "Welfare Outreach Category Note", type: "textarea" },

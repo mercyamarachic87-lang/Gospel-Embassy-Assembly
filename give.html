@@ -150,7 +150,8 @@
           </button>
           <!-- Opay — EDIT HERE: replace with your real Opay payment link -->
           <a
-            href="https://pay.opayweb.com/REPLACE_WITH_YOUR_OPAY_LINK"
+            id="pay-opay-btn"
+            href="#"
             target="_blank"
             rel="noopener"
             class="pay-btn pay-btn--opay"
@@ -252,8 +253,44 @@
        your SECRET key. That's a backend addition — ask if you'd like it built.
        ========================================================================== */
 
-    const PAYSTACK_PUBLIC_KEY = "REPLACE_WITH_YOUR_PAYSTACK_PUBLIC_KEY";
-    const PAYPAL_ME_USERNAME = "REPLACE_WITH_YOUR_PAYPAL_ME_USERNAME";
+    // These three now come from the admin dashboard (Giving Info tab) — nothing to
+    // edit here. A payment button only appears once its detail has been saved there.
+    let PAYSTACK_PUBLIC_KEY = "";
+    let PAYPAL_ME_USERNAME = "";
+    let OPAY_LINK = "";
+
+    const payCardBtn = document.getElementById("pay-card-btn");
+    const payPaypalBtn = document.getElementById("pay-paypal-btn");
+    const payOpayBtn = document.getElementById("pay-opay-btn");
+    [payCardBtn, payPaypalBtn, payOpayBtn].forEach((b) => (b.style.display = "none"));
+
+    function applyPaymentSettings(data) {
+      data = data || {};
+      const key = (data.gatewayPublicKey || "").trim();
+      if (key.startsWith("sk_")) {
+        console.error("A SECRET key (sk_) was saved as the public key. Ignoring it — replace it with the pk_ key in the admin dashboard.");
+      } else if (key.startsWith("pk_")) {
+        PAYSTACK_PUBLIC_KEY = key;
+        payCardBtn.style.display = "";
+      }
+      const pp = (data.paypalUsername || "").trim().replace(/^.*paypal\.(me|com\/paypalme)\//i, "").replace(/[\/?#].*$/, "");
+      if (pp) { PAYPAL_ME_USERNAME = pp; payPaypalBtn.style.display = ""; }
+      const opay = (data.opayLink || "").trim();
+      if (/^https:\/\//i.test(opay)) { OPAY_LINK = opay; payOpayBtn.href = opay; payOpayBtn.style.display = ""; }
+
+      if (!PAYSTACK_PUBLIC_KEY && !PAYPAL_ME_USERNAME && !OPAY_LINK) {
+        const card = document.querySelector("#giving-panel-general .form-card");
+        if (card) card.innerHTML = '<p style="margin:0;">Online giving is coming soon. For now, please use the bank account details above.</p>';
+      }
+    }
+    document.addEventListener("partialsLoaded", async () => {
+      let data = {};
+      try {
+        const doc = await db.collection("givingInfo").doc("main").get();
+        data = doc.exists ? doc.data() : {};
+      } catch (err) { console.error("Couldn't load payment settings:", err); }
+      applyPaymentSettings(data);
+    });
 
     // ---- Giving category switching (Tithe/Offering, Welfare, Building Fund, Prophet) ----
     const generalPanel = document.getElementById("giving-panel-general");
@@ -312,7 +349,7 @@
     }
 
     // ---- Pay with Card (Paystack Inline popup) ----
-    document.getElementById("pay-card-btn").addEventListener("click", () => {
+    payCardBtn.addEventListener("click", () => {
       const values = validateGiveInputs();
       if (!values) return;
 
@@ -337,7 +374,7 @@
     });
 
     // ---- Pay with PayPal (redirect to a pre-filled paypal.me link) ----
-    document.getElementById("pay-paypal-btn").addEventListener("click", () => {
+    payPaypalBtn.addEventListener("click", () => {
       const values = validateGiveInputs();
       if (!values) return;
       const url = `https://www.paypal.com/paypalme/${PAYPAL_ME_USERNAME}/${values.amount}${values.currency}`;
