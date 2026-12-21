@@ -606,3 +606,8 @@ button.gallery-item { display: block; padding: 0; cursor: zoom-in; background: v
 .admin-photo__btns button { font-size: 12px; padding: 5px 10px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper); cursor: pointer; }
 .admin-photo__btns button.danger { color: #B3261E; }
 .admin-photo__feat { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-top: 4px; }
+
+/* ---- TikTok follow block (Sermons page) + CAC line ---- */
+.sermons-follow { text-align: center; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+.sermons-follow p { margin: 0 0 16px; font-weight: 600; color: var(--navy); }
+.footer-cac { white-space: nowrap; }

@@ -537,6 +537,11 @@ async function loadChurchInfo() {
       el.classList.remove("placeholder");
     });
 
+    // Elements that should only appear once a Church Info field has a value (e.g. the CAC number)
+    document.querySelectorAll("[data-show-if-church-field]").forEach((el) => {
+      if (data[el.getAttribute("data-show-if-church-field")]) el.hidden = false;
+    });
+
     hrefTargets.forEach((el) => {
       const value = data[el.getAttribute("data-church-href")];
       if (!value) return;
