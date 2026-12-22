@@ -1248,3 +1248,45 @@ async function loadHomeSlideshow() {
   }
 }
 document.addEventListener("partialsLoaded", loadHomeSlideshow);
+
+/* ==========================================================================
+   12. EXTRA CHURCH ADDRESSES
+   ========================================================================== */
+
+async function loadExtraAddresses() {
+  const anchors = document.querySelectorAll('[data-church-field="address"]');
+  if (!anchors.length) return;
+  let list = [];
+  try {
+    const snap = await db.collection("churchAddresses").get();
+    list = snap.docs.map((d) => d.data());
+  } catch (err) {
+    console.error("Error loading extra addresses:", err);
+    return;
+  }
+  if (!list.length) return;
+  list.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+  anchors.forEach((el) => {
+    if (el.getAttribute("data-extra-done")) return;
+    el.setAttribute("data-extra-done", "1");
+    const inFooter = !!el.closest(".site-footer");
+    let after = inFooter ? el.closest("li") : el.closest(".info-box");
+    if (!after) return;
+    list.forEach((a) => {
+      const label = escHTML(a.label || "Address");
+      const addr = escHTML(a.address || "");
+      const phone = a.phone ? ` &nbsp;·&nbsp; ${escHTML(a.phone)}` : "";
+      const map = /^https?:\/\//i.test(a.mapLink || "")
+        ? ` <a href="${escHTML(a.mapLink)}" target="_blank" rel="noopener">View on map</a>` : "";
+      const node = document.createElement(inFooter ? "li" : "div");
+      if (!inFooter) { node.className = "info-box"; node.style.marginBottom = "20px"; }
+      node.innerHTML = inFooter
+        ? `<strong>${label}:</strong> <span style="white-space:pre-line;">${addr}</span>${phone}${map}`
+        : `<p><strong>${label}:</strong> <span style="white-space:pre-line;">${addr}</span>${phone}${map}</p>`;
+      after.after(node);
+      after = node;
+    });
+  });
+}
+document.addEventListener("partialsLoaded", loadExtraAddresses);
