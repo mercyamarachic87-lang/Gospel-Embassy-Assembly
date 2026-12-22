@@ -539,8 +539,12 @@ async function loadChurchInfo() {
 
     // Elements that should only appear once a Church Info field has a value (e.g. the CAC number)
     document.querySelectorAll("[data-show-if-church-field]").forEach((el) => {
-      if (data[el.getAttribute("data-show-if-church-field")]) el.hidden = false;
+     if (data[el.getAttribute("data-show-if-church-field")]) { el.hidden = false; el.style.display = ""; }
     });
+    document.querySelectorAll("[data-hide-if-church-field]").forEach((el) => {
+      if (data[el.getAttribute("data-hide-if-church-field")]) { el.hidden = true; el.style.display = "none"; }
+    });
+    
 
     hrefTargets.forEach((el) => {
       const value = data[el.getAttribute("data-church-href")];
@@ -698,7 +702,7 @@ async function loadServices() {
       } else {
         tableTarget.innerHTML = docs.map((s) => {
           const joinCell = s.link
-            ? `<a href="${s.link}" target="_blank" rel="noopener" class="btn btn--outline-navy btn--sm">Join</a>`
+            ? `<a href="${s.link}" target="_blank" rel="noopener" class="btn btn--outline-navy btn--sm">${s.linkLabel || "Join"}</a>`
             : "—";
           return `<tr><td>${s.name || ""}</td><td>${s.day || ""}</td><td>${s.time || ""}</td><td>${joinCell}</td></tr>`;
         }).join("");
